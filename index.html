@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy New Year Card</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0c0c1d 0%, #1a1a2e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .new-year-text {
+            font-family: 'Arial Black', 'Arial Bold', sans-serif;
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 60px;
+            margin-top: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #ffd700;
+            text-shadow: 
+                0 1px 0 #ffaa00,
+                0 2px 0 #ff9900,
+                0 3px 0 #ff8800,
+                0 4px 0 #ff7700,
+                0 5px 0 #ff6600,
+                0 6px 1px rgba(0,0,0,.1),
+                0 0 5px rgba(0,0,0,.1),
+                0 1px 3px rgba(0,0,0,.3),
+                0 3px 5px rgba(0,0,0,.2),
+                0 5px 10px rgba(0,0,0,.25),
+                0 10px 10px rgba(0,0,0,.2),
+                0 20px 20px rgba(0,0,0,.15);
+            transform: perspective(500px) rotateX(15deg);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                    0 1px 0 #ffaa00,
+                    0 2px 0 #ff9900,
+                    0 3px 0 #ff8800,
+                    0 4px 0 #ff7700,
+                    0 5px 0 #ff6600,
+                    0 6px 1px rgba(0,0,0,.1),
+                    0 0 5px rgba(0,0,0,.1),
+                    0 1px 3px rgba(0,0,0,.3),
+                    0 3px 5px rgba(0,0,0,.2),
+                    0 5px 10px rgba(0,0,0,.25),
+                    0 10px 10px rgba(0,0,0,.2),
+                    0 20px 20px rgba(0,0,0,.15);
+            }
+            to {
+                text-shadow: 
+                    0 1px 0 #ffcc00,
+                    0 2px 0 #ffbb00,
+                    0 3px 0 #ffaa00,
+                    0 4px 0 #ff9900,
+                    0 5px 0 #ff8800,
+                    0 6px 1px rgba(0,0,0,.1),
+                    0 0 10px rgba(255, 215, 0, 0.5),
+                    0 1px 3px rgba(0,0,0,.3),
+                    0 3px 5px rgba(0,0,0,.2),
+                    0 5px 10px rgba(0,0,0,.25),
+                    0 10px 10px rgba(0,0,0,.2),
+                    0 20px 20px rgba(0,0,0,.15),
+                    0 0 20px rgba(255, 215, 0, 0.4);
+            }
+        }
+
+        .envelope-container {
+            position: relative;
+            width: 280px;
+            height: 200px;
+            margin: 30px 0 80px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s ease;
+            transform-style: preserve-3d;
+        }
+
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #d32f2f 0%, #b71c1c 100%);
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+            border-radius: 8px;
+            z-index: 2;
+            box-shadow: 0 5px 20px rgba(183, 28, 28, 0.4);
+        }
+
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #f44336 0%, #d32f2f 100%);
+            clip-path: polygon(0% 0%, 100% 0%, 50% 50%);
+            border-radius: 8px;
+            transform-origin: top;
+            transition: transform 0.8s ease;
+            z-index: 3;
+            box-shadow: 0 5px 20px rgba(183, 28, 28, 0.4);
+        }
+
+        .envelope-open .envelope-front {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-open .envelope {
+            transform: translateY(-40px);
+        }
+
+        .tap-hint {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ffd700;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            white-space: nowrap;
+            animation: pulse 2s infinite;
+        }
+
+        .tap-hint i {
+            margin-right: 8px;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        .paper {
+            position: absolute;
+            width: 260px;
+            background: #fff9e6;
+            color: #333;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            z-index: 1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            opacity: 0;
+            transition: all 0.8s ease 0.3s;
+            overflow: hidden;
+        }
+
+        .envelope-open .paper {
+            transform: translate(-50%, -150px) scale(1);
+            opacity: 1;
+        }
+
+        .paper-content {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .paper-content h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #b71c1c;
+            font-size: 1.6rem;
+            font-weight: normal;
+            border-bottom: 1px solid #ffd700;
+            padding-bottom: 10px;
+        }
+
+        .paper-content p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .paper-content .signature {
+            text-align: right;
+            margin-top: 20px;
+            font-style: italic;
+            color: #555;
+        }
+
+        .paper-content .year {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 25px;
+            color: #b71c1c;
+            font-weight: bold;
+        }
+
+        .decoration {
+            position: absolute;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #ffd700;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: twinkle 3s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .snowflake {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #888;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 480px) {
+            .new-year-text {
+                font-size: 2.2rem;
+                margin-bottom: 40px;
+            }
+            
+            .envelope-container {
+                width: 240px;
+                height: 170px;
+                margin: 20px 0 60px;
+            }
+            
+            .paper {
+                width: 230px;
+                padding: 20px;
+            }
+            
+            .paper-content {
+                font-size: 0.85rem;
+            }
+            
+            .paper-content h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .new-year-text {
+                font-size: 1.8rem;
+            }
+            
+            .envelope-container {
+                width: 220px;
+                height: 160px;
+            }
+            
+            .paper {
+                width: 210px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="new-year-text">HAPPY NEW YEAR</h1>
+        
+        <div class="envelope-container" id="envelope">
+            <div class="envelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-front"></div>
+            </div>
+            
+            <div class="paper">
+                <div class="paper-content">
+                    <h2>Happy New Year, Anshika.</h2>
+                    <p>मुझे लगता है कि कहीं न कहीं मेरी वजह से तुम्हें असहजता हुई होगी, और उसके लिए मैं sincerely sorry हूँ।</p>
+                    <p>अब समझ में आता है कि किसी भी रिश्ते में जबरदस्ती नहीं होनी चाहिए।</p>
+                    <p>आज ये सब सोचने पर थोड़ा बचपना सा लगता है, इसलिए बस यही कहना था—<br>आज के बाद मैं तुम्हें किसी भी तरह से परेशान नहीं करूँगा।<br>ना सामने आकर, ना कोई मैसेज, ना कोई स्टोरी।</p>
+                    <p>अगर तुमने ये पढ़ लिया, तो धन्यवाद—मेरी भावना समझने के लिए।</p>
+                    <p class="signature">Take care.</p>
+                    <div class="year">2024</div>
+                </div>
+            </div>
+            
+            <div class="tap-hint">
+                <i class="fas fa-hand-point-up"></i> Tap to open the envelope
+            </div>
+        </div>
+        
+        <div id="stars-container"></div>
+        
+        <div id="snowflakes-container"></div>
+        
+        <div class="footer">
+            Made with <i class="fas fa-heart" style="color:#f44336;"></i> | Happy New Year
+        </div>
+    </div>
+
+    <script>
+        const envelope = document.getElementById('envelope');
+        let isOpen = false;
+        
+        envelope.addEventListener('click', function() {
+            isOpen = !isOpen;
+            envelope.classList.toggle('envelope-open', isOpen);
+            
+            const tapHint = document.querySelector('.tap-hint');
+            if (isOpen) {
+                tapHint.innerHTML = '<i class="fas fa-hand-point-down"></i> Tap to close the envelope';
+            } else {
+                tapHint.innerHTML = '<i class="fas fa-hand-point-up"></i> Tap to open the envelope';
+            }
+        });
+        
+        const starsContainer = document.getElementById('stars-container');
+        for (let i = 0; i < 15; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star', 'decoration');
+            
+            const xPos = Math.random() * 100;
+            const yPos = Math.random() * 100;
+            
+            const size = Math.random() * 12 + 4;
+            
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${xPos}vw`;
+            star.style.top = `${yPos}vh`;
+            
+            star.style.animationDelay = `${Math.random() * 3}s`;
+            
+            starsContainer.appendChild(star);
+        }
+        
+        const snowflakesContainer = document.getElementById('snowflakes-container');
+        for (let i = 0; i < 30; i++) {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            
+            const xPos = Math.random() * 100;
+            
+            const size = Math.random() * 5 + 2;
+            
+            const opacity = Math.random() * 0.7 + 0.3;
+            
+            const duration = Math.random() * 10 + 5;
+            
+            const delay = Math.random() * 5;
+            
+            snowflake.style.width = `${size}px`;
+            snowflake.style.height = `${size}px`;
+            snowflake.style.left = `${xPos}vw`;
+            snowflake.style.opacity = opacity;
+            snowflake.style.animationDuration = `${duration}s`;
+            snowflake.style.animationDelay = `${delay}s`;
+            
+            snowflakesContainer.appendChild(snowflake);
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.matchMedia("(hover: hover)").matches) {
+                envelope.addEventListener('mouseenter', function() {
+                    if (!isOpen) {
+                        envelope.style.transform = 'scale(1.05)';
+                    }
+                });
+                
+                envelope.addEventListener('mouseleave', function() {
+                    envelope.style.transform = 'scale(1)';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
